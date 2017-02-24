@@ -14,3 +14,10 @@ http://docs.identityserver.io
 
             });
 
+
+##Config autho by scope to an API
+
+    services.AddAuthorization(options =>
+            {
+                options.AddPolicy("APIWRITE", policy => policy.RequireClaim("scope", "apis_fullaccess__write"));
+            });
