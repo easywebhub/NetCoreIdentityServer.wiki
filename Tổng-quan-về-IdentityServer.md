@@ -13,6 +13,53 @@ Về cơ bản thì IdentityServer3 và 4 không có khác biệt nhiều về c
 
 ##Client
 
+## Resource
+
+Bao gồm IdentityResource và ApiResource
+
+Mỗi Resource sẽ chứa các claims và qui định các scopes của nó
+
+IdentityResource (openId, profile) chứa các claims như openId(sub), profile(name,family_name,birthdate)
+
+Mỗi ApiResource có thể có 1 hoặc nhiều scopes (ApiScope)
+
+Ex:
+
+        // simple API with a single scope (in this case the scope name is the same as the api name)
+        new ApiResource("api1", "Some API 1"),
+
+        // expanded version if more control is needed
+        new ApiResource
+        {
+            Name = "api2",
+
+            // secret for using introspection endpoint
+            ApiSecrets =
+            {
+                new Secret("secret".Sha256())
+            },
+
+            // include the following using claims in access token (in addition to subject id)
+            UserClaims = { JwtClaimTypes.Name, JwtClaimTypes.Email }
+            },
+
+            // this API defines two scopes
+            Scopes =
+            {
+                new Scope()
+                {
+                    Name = "api2.full_access",
+                    DisplayName = "Full access to API 2",
+                },
+                new Scope
+                {
+                    Name = "api2.read_only",
+                    DisplayName = "Read only access to API 2"
+                }
+            }
+        }
+
 ##Scopes
 
-Scopes: Models an OpenID Connect (Identity scopes like email, given_name etc.) or OAuth2 (Resouece scopes like your WebApi that you want to protect it's data) scopes.
+Scopes: Models an OpenID Connect (Identity scopes like email, given_name etc.) or OAuth2 (Resource scopes like your WebApi that you want to protect it's data) scopes.
+
