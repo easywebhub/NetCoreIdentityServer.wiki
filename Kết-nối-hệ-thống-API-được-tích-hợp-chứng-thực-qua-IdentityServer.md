@@ -23,3 +23,10 @@ http://docs.identityserver.io
             });
 
 ##Thiết lập Client application 
+
+Sử dụng thư viện oidc để xác thực với identityserver. 
+
+link: https://github.com/IdentityModel/oidc-client-js
+
+Tham khảo: https://identityserver4.readthedocs.io/en/release/quickstarts/7_javascript_client.html
+
