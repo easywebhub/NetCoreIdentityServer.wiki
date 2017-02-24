@@ -21,3 +21,5 @@ http://docs.identityserver.io
             {
                 options.AddPolicy("APIWRITE", policy => policy.RequireClaim("scope", "apis_fullaccess__write"));
             });
+
+##Thiết lập Client application 
