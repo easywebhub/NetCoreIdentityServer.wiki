@@ -63,3 +63,11 @@ Ex:
 
 Scopes: Models an OpenID Connect (Identity scopes like email, given_name etc.) or OAuth2 (Resource scopes like your WebApi that you want to protect it's data) scopes.
 
+Scopes are at the client level, claims are at the resource's (user's) level
+
+-> Định nghĩa Client với các scope được quyền truy cập
+
+-> Authorite các API, resource với các scope tương ứng (policies)
+
+-> User login (by Client app), được authorite bằng các claims tương ứng
+
